@@ -1,4 +1,4 @@
-import Home from './(public)/home/home'
+import LandingPage from './(public)/landing/LandingPage'
 import { Routes, Route, Navigate } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop'
 import { Toaster } from 'sonner';
@@ -13,7 +13,7 @@ function App() {
     <>
     <ScrollToTop/>
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<Login />} />
 
       {/* Admin Routes */}
