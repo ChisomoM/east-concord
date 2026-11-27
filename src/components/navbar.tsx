@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { Button } from "./ui/button";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
 
 export default function Navbar(){
     const [isOpen, setIsOpen] = useState(false);
@@ -24,9 +22,6 @@ export default function Navbar(){
         }
         setIsOpen(false);
     };
-
-    const navigate = useNavigate();
-    const onGetStarted = () => navigate("/login")
 
     return (
         <motion.header 
@@ -64,12 +59,6 @@ export default function Navbar(){
                         
                     </nav>
 
-                    <Button 
-                    onClick={onGetStarted}
-                    className="ml-4 bg-gradient-to-r from-gradient-from to-gradient-to px-auto text-white">
-                            Get Started
-                        </Button>
-
                     {/* Mobile menu button */}
                     <div className="md:hidden">
                         <button
@@ -103,11 +92,6 @@ export default function Navbar(){
                                     {item.name}
                                 </a>
                             ))}
-                            <div className="px-3 py-2">
-                                <Button className="w-full">
-                                    Get Started
-                                </Button>
-                            </div>
                         </div>
                     </div>
                 )}

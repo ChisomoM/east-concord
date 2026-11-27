@@ -49,7 +49,7 @@ export type SubmitResult = 'sent' | 'mailto';
 /**
  * Sends the enquiry. With VITE_ENQUIRY_ENDPOINT set (a Formspree-style URL that
  * accepts JSON) it POSTs there. Without it, it opens the visitor's email app
- * addressed to the department, so no enquiry is silently lost.
+ * addressed to the team, so no enquiry is silently lost.
  */
 export async function submitEnquiry(data: Enquiry): Promise<SubmitResult> {
   if (ENDPOINT) {

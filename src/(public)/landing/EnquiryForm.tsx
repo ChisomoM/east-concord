@@ -47,7 +47,7 @@ export default function EnquiryForm({ service, onServiceChange }: Props) {
           </h3>
           <p className="ec-body" style={{ margin: 0, color: 'var(--muted-on-navy)' }}>
             {status.via === 'sent'
-              ? 'The Foreign Legal Affairs Department will review your matter and contact you to arrange a consultation.'
+              ? 'Our team will review your matter and contact you to arrange a consultation.'
               : 'Your email app should have opened with your enquiry ready to send. If it did not, email us directly at '}
             {status.via === 'mailto' && <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>}
             {status.via === 'sent' && (
@@ -69,8 +69,11 @@ export default function EnquiryForm({ service, onServiceChange }: Props) {
   return (
     <div className="ec-form-panel">
       <h3 className="ec-h2">Enquiry form</h3>
+      <p className="ec-disclaimer">
+        Submitting this form does not create a lawyer-client relationship. Please do not include confidential details.
+      </p>
       <p className="ec-form-note" style={{ marginBottom: 32 }}>
-        Fields marked <span style={{ color: 'var(--gold-500)' }}>*</span> are required. Your information is treated confidentially.
+        Fields marked <span style={{ color: 'var(--gold-500)' }}>*</span> are required.
       </p>
       <form className="ec-form" onSubmit={onSubmit}>
         <label className="ec-field">

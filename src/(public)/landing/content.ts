@@ -1,10 +1,26 @@
-// All page copy comes from the client brief (East and Concord-google ads 20261110.docx).
+// Page copy, from the client brief (East and Concord-google ads 20261110.docx) and later change requests.
+
+/** Taken from the supplied logo. The static link-preview tags in index.html repeat it. */
+export const TEAM_NAME = 'JurisVela';
+export const TEAM_TAGLINE = 'China Legal for International Business';
+export const FIRM_NAME = 'East & Concord Partners';
+
+/** Files in public/brand, made from the client images in public/Images. */
+export const IMAGES = {
+  logo: '/brand/jurisvela-logo-gold.png',
+  share: '/brand/share.jpg',
+  teamSeated: '/brand/team-seated.jpg',
+  teamStanding: '/brand/team-standing.jpg',
+};
 
 export const CONTACT = {
+  /** To be replaced with the team inbox address. */
   email: 'Karen-chipita@east-concord.com',
   phoneDisplay: '+86 191 9554 7807',
   phoneTel: '+8619195547807',
   whatsapp: 'https://wa.me/8619195547807',
+  /** Team LinkedIn page. The links stay hidden while this is empty. */
+  linkedin: '',
   addressEn: '39/F Central Tower, No. 5 Xiancun Road, Tianhe District, Guangzhou 51063, P.R. China',
   addressZh: '广东省广州市天河区冼村路5号凯华国际中心39楼天达共和律所',
 };
@@ -15,10 +31,39 @@ export const OFFICES = [
 ];
 
 export const STATS = [
-  { value: '1993', label: 'Founded in Beijing' },
-  { value: '12', label: 'Offices in China and overseas' },
   { value: '4', label: 'Working languages' },
   { value: '7', label: 'Practice areas for foreign clients' },
+];
+
+export const FIRM_STATS = [
+  { value: '1993', label: 'Founded in Beijing' },
+  { value: '12', label: 'Offices in China and overseas' },
+];
+
+export interface TeamMember {
+  name: string;
+  title: string;
+  qualifications: string;
+  focus: string;
+  /** Path under public/, e.g. "/team/jane-smith.jpg". A blank box shows while empty. */
+  photo?: string;
+  linkedin?: string;
+}
+
+const PENDING_MEMBER: TeamMember = {
+  name: '[Name]',
+  title: '[Title]',
+  qualifications: '[Qualifications]',
+  focus: '[Areas of focus]',
+};
+
+/** Replace each entry as the member sends their photo and bio. */
+export const TEAM: TeamMember[] = [
+  PENDING_MEMBER,
+  PENDING_MEMBER,
+  PENDING_MEMBER,
+  PENDING_MEMBER,
+  PENDING_MEMBER,
 ];
 
 export interface Service {
@@ -40,14 +85,6 @@ export const SERVICES: Service[] = [
 
 export const OTHER_SERVICE = 'Other / not sure';
 
-export const REASONS = [
-  { numeral: 'I', text: 'Experience assisting foreign businesses and international clients.' },
-  { numeral: 'II', text: "Knowledge of China's legal and commercial environment." },
-  { numeral: 'III', text: 'Support on domestic and cross-border legal matters.' },
-  { numeral: 'IV', text: 'Access to legal professionals across relevant practice areas.' },
-  { numeral: 'V', text: 'Clear communication and a professional approach to client matters.' },
-];
-
 export const CLIENTS = [
   'Foreign-invested enterprises operating in China',
   'International companies trading with or investing in China',
@@ -59,7 +96,7 @@ export const CLIENTS = [
 
 export const STEPS = [
   { n: '01', title: 'Initial enquiry', text: 'Send an email or the form below with a short description of the legal matter.' },
-  { n: '02', title: 'Initial review', text: 'The department reviews the enquiry and identifies the relevant practice area.' },
-  { n: '03', title: 'Consultation', text: "The team discusses the matter, the client's objectives and the proposed scope of legal work." },
-  { n: '04', title: 'Engagement', text: 'Once the engagement terms are agreed, the firm begins the legal work.' },
+  { n: '02', title: 'Initial review', text: 'We review your enquiry and identify the relevant practice area.' },
+  { n: '03', title: 'Consultation', text: 'We discuss the matter, your objectives and the proposed scope of legal work.' },
+  { n: '04', title: 'Engagement', text: 'Once the engagement terms are agreed, we begin the legal work.' },
 ];

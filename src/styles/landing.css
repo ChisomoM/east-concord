@@ -60,11 +60,11 @@ html { scroll-behavior: smooth; }
 .ec-link { color: var(--gold-500); text-decoration: none; font: 500 13px/16px var(--font-sans); letter-spacing: .14em; text-transform: uppercase; }
 .ec-link:hover { color: var(--gold-300); }
 
-/* Seal + wordmark (placeholder until the official logo arrives) */
-.ec-brand { display: flex; align-items: center; gap: var(--space-3); text-decoration: none; }
-.ec-seal { width: 34px; height: 34px; background: var(--seal); color: var(--paper); display: grid; place-items: center; font: 600 15px/1 var(--font-display); }
-.ec-wordmark { font: 500 18px/1 var(--font-display); letter-spacing: .12em; color: var(--gold-500); }
-.ec-wordmark small { display: block; font: 400 10px/1 var(--font-sans); letter-spacing: .24em; color: var(--muted-on-navy); margin-top: 6px; }
+/* Logo + tagline */
+.ec-brand { display: flex; align-items: center; text-decoration: none; }
+.ec-logo { display: block; height: 42px; width: auto; }
+.ec-footer .ec-logo { height: 52px; }
+.ec-tagline { display: block; font: 400 10px/1.4 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted-on-navy); margin-top: 4px; }
 
 /* Header */
 .ec-header { position: sticky; top: 0; z-index: 10; background: var(--navy-900); border-bottom: var(--hairline) solid var(--navy-700); }
@@ -72,7 +72,7 @@ html { scroll-behavior: smooth; }
 .ec-nav { display: flex; gap: var(--space-8); }
 .ec-nav a { font: 500 12px/16px var(--font-sans); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: var(--muted-on-navy); }
 .ec-nav a:hover { color: var(--gold-500); }
-@media (max-width: 960px) { .ec-nav { display: none; } }
+@media (max-width: 1140px) { .ec-nav { display: none; } }
 
 /* Hero */
 .ec-hero { position: relative; overflow: hidden; background: var(--navy-900); }
@@ -87,13 +87,13 @@ html { scroll-behavior: smooth; }
 @media (max-width: 720px) { .ec-display { font-size: 38px; line-height: 44px; } .ec-hero .ec-wrap { padding-top: 72px; padding-bottom: 72px; } }
 
 /* Stat row */
-.ec-stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: var(--hairline) solid var(--navy-700); }
+.ec-stats { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--hairline) solid var(--navy-700); }
 .ec-stat { padding: var(--space-8) var(--space-6) var(--space-8) 0; border-right: var(--hairline) solid var(--navy-700); }
 .ec-stat + .ec-stat { padding-left: var(--space-6); }
 .ec-stat:last-child { border-right: 0; }
 .ec-stat strong { display: block; font: 400 44px/44px var(--font-display); color: var(--gold-500); margin-bottom: var(--space-2); }
 .ec-stat span { font: 400 14px/22px var(--font-sans); color: var(--muted-on-navy); }
-@media (max-width: 720px) { .ec-stats { grid-template-columns: 1fr 1fr; } .ec-stat { border-right: 0; padding-left: 0 !important; } }
+@media (max-width: 720px) { .ec-stat { border-right: 0; padding-left: 0 !important; } }
 
 /* Two-column split */
 .ec-split { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-16); align-items: start; }
@@ -114,11 +114,22 @@ html { scroll-behavior: smooth; }
 .ec-card .ec-link { margin-top: auto; }
 @media (max-width: 720px) { .ec-grid { grid-template-columns: 1fr; } }
 
-/* Reason / client list (paper) */
-.ec-reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: var(--hairline) solid var(--paper-200); }
-.ec-reason { padding: var(--space-8) var(--space-6) var(--space-8) 0; border-bottom: var(--hairline) solid var(--paper-200); }
-.ec-reason b { display: block; font: 400 13px/16px var(--font-display); color: var(--gold-700); letter-spacing: .12em; margin-bottom: var(--space-4); }
-.ec-reason p { margin: 0; font: 400 16px/26px var(--font-sans); }
+/* Team card (paper) */
+.ec-team { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-12) var(--space-6); margin-top: var(--space-12); }
+.ec-member { display: flex; flex-direction: column; border-top: 2px solid var(--gold-700); padding-top: var(--space-4); }
+.ec-member-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; margin-bottom: var(--space-4); background: var(--paper-200); }
+.ec-member-pending { display: grid; place-items: center; font: 500 12px/16px var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted-on-paper); }
+.ec-member .ec-h3 { margin-bottom: var(--space-1); overflow-wrap: anywhere; }
+.ec-member-title { margin: 0 0 var(--space-4); font: italic 400 19px/26px var(--font-serif); color: var(--muted-on-paper); }
+.ec-member dl { margin: 0; }
+.ec-member dt { font: 500 11px/16px var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-700); padding-top: var(--space-3); border-top: var(--hairline) solid var(--paper-200); }
+.ec-member dd { margin: var(--space-1) 0 var(--space-3); font: 400 14px/22px var(--font-sans); }
+.ec-member .ec-member-link { margin-top: auto; font: 500 12px/16px var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-700); text-decoration: none; }
+@media (max-width: 1100px) { .ec-team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .ec-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-4); } }
+@media (max-width: 460px) { .ec-team { grid-template-columns: 1fr; } }
+
+/* Client list */
 .ec-clients { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: var(--space-12); }
 .ec-clients li { break-inside: avoid; padding: var(--space-4) 0; border-bottom: var(--hairline) solid var(--navy-700); font: 400 16px/24px var(--font-sans); display: flex; gap: var(--space-4); }
 .ec-clients li::before { content: "§"; color: var(--gold-500); font-family: var(--font-display); }
@@ -167,7 +178,8 @@ textarea.ec-input { min-height: 140px; resize: vertical; }
 .ec-wa { position: fixed; right: var(--space-6); bottom: var(--space-6); display: inline-flex; align-items: center; gap: var(--space-2); background: var(--success); color: var(--paper); border-radius: var(--radius-pill); padding: 14px var(--space-6); font: 500 14px/16px var(--font-sans); text-decoration: none; }
 
 /* Additions for the build */
-.ec-hero-img { background-image: url("/guangzhou-skyline.png"); }
+.ec-hero-img { background-image: url("/brand/guangzhou-hero.jpg"); }
+.ec-group { display: block; width: 100%; height: auto; margin-top: var(--space-12); }
 .ec-short { display: none; }
 .ec-service-hint { background: transparent; border-style: dashed; justify-content: center; }
 .ec-service-hint p { margin: 0 0 var(--space-6); font: 400 14px/22px var(--font-sans); color: var(--muted-on-navy); }
@@ -179,13 +191,22 @@ textarea.ec-input { min-height: 140px; resize: vertical; }
 .ec-field-error { font: 400 13px/18px var(--font-sans); color: var(--paper); background: var(--seal); padding: 4px var(--space-2); align-self: flex-start; }
 .ec-visually-hidden { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .ec-info-block p a:hover { color: var(--gold-300); }
+.ec-raised .ec-offices { color: var(--muted-on-navy); }
+.ec-raised .ec-offices span::after { color: var(--gold-500); }
+.ec-raised .ec-stats, .ec-raised .ec-stat { border-color: var(--navy-700); }
+.ec-disclaimer { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); border-left: 2px solid var(--gold-500); background: var(--navy-900); font: 400 14px/22px var(--font-sans); color: var(--paper); }
+.ec-legal { text-align: right; }
+.ec-footer .ec-legal-small { margin-top: var(--space-1); font-size: 11px; line-height: 18px; }
+@media (max-width: 720px) {
+  .ec-tagline { max-width: 190px; }
+  .ec-legal { text-align: left; }
+}
 @media (max-width: 560px) {
   .ec-header .ec-wrap { height: 64px; gap: 12px; }
-  .ec-wordmark { font-size: 16px; }
-  .ec-wordmark small { font-size: 9px; letter-spacing: .18em; }
+  .ec-header .ec-logo { height: 32px; }
+  .ec-tagline { font-size: 8px; line-height: 11px; letter-spacing: .08em; margin-top: 3px; }
   .ec-long { display: none; } .ec-short { display: inline; }
   .ec-header .ec-btn-sm { padding: 0 14px; letter-spacing: .1em; white-space: nowrap; flex-shrink: 0; }
-  .ec-wordmark small { letter-spacing: .1em; white-space: nowrap; }
   .ec-actions .ec-btn { width: 100%; }
   .ec-langs b { display: block; margin-bottom: 4px; }
   .ec-stat strong { font-size: 34px; line-height: 36px; }
