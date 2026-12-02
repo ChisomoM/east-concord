@@ -2,13 +2,16 @@ import { useEffect, useState } from 'react';
 import SEO from '@/components/SEO';
 import { initTracking } from '@/lib/enquiry';
 import EnquiryForm from './EnquiryForm';
+import Notices, { type NoticeKind } from './Notices';
 import {
-  CLIENTS, CONTACT, FIRM_NAME, FIRM_STATS, IMAGES, OFFICES, OTHER_SERVICE, SERVICES, STATS, STEPS, TEAM, TEAM_NAME, TEAM_TAGLINE,
+  CLIENTS, CONTACT, FIRM_NAME, FIRM_STATS, IMAGES, OFFICES, OTHER_SERVICE, SERVICES, STATS, STEPS, TEAM_NAME, TEAM_TAGLINE,
 } from './content';
 import '@/styles/landing.css';
 
 export default function LandingPage() {
   const [service, setService] = useState('');
+  const [notice, setNotice] = useState<NoticeKind | null>(null);
+  const openPrivacy = () => setNotice('privacy');
 
   useEffect(() => {
     initTracking();
@@ -122,27 +125,6 @@ export default function LandingPage() {
             <p className="ec-eyebrow">Who you will work with</p>
             <h2 className="ec-h1">Our Team</h2>
             <img className="ec-group" src={IMAGES.teamStanding} alt={`Members of the ${TEAM_NAME} team standing together`} width={1280} height={854} loading="lazy" />
-            <div className="ec-team">
-              {TEAM.map((m, i) => (
-                // Placeholder entries are identical, so the position is the only stable key.
-                <article className="ec-member" key={i}>
-                  {m.photo
-                    ? <img className="ec-member-photo" src={m.photo} alt={m.name} loading="lazy" />
-                    : <div className="ec-member-photo ec-member-pending">Photo to follow</div>}
-                  <h3 className="ec-h3">{m.name}</h3>
-                  <p className="ec-member-title">{m.title}</p>
-                  <dl>
-                    <dt>Qualifications</dt>
-                    <dd>{m.qualifications}</dd>
-                    <dt>Areas of focus</dt>
-                    <dd>{m.focus}</dd>
-                  </dl>
-                  {m.linkedin && (
-                    <a className="ec-member-link" href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn`}>LinkedIn →</a>
-                  )}
-                </article>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -217,12 +199,6 @@ export default function LandingPage() {
                   <p><a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a></p>
                   <p className="zh"><a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">Message us on WhatsApp →</a></p>
                 </div>
-                {CONTACT.linkedin && (
-                  <div className="ec-info-block">
-                    <h4>LinkedIn</h4>
-                    <p><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">Follow us on LinkedIn →</a></p>
-                  </div>
-                )}
                 <div className="ec-info-block">
                   <h4>Office</h4>
                   <p>{CONTACT.addressEn}</p>
@@ -234,7 +210,7 @@ export default function LandingPage() {
                 </div>
               </div>
             </div>
-            <EnquiryForm service={service} onServiceChange={setService} />
+            <EnquiryForm service={service} onServiceChange={setService} onOpenPrivacy={openPrivacy} />
           </div>
         </section>
       </main>
@@ -242,15 +218,14 @@ export default function LandingPage() {
       <footer className="ec-footer">
         <div className="ec-wrap">
           <img className="ec-logo" src={IMAGES.logo} alt={TEAM_NAME} width={1194} height={408} loading="lazy" />
-          {CONTACT.linkedin && (
-            <a className="ec-link" href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          )}
           <div className="ec-legal">
-            <p>© {new Date().getFullYear()} {TEAM_NAME}</p>
+            <p>© {new Date().getFullYear()} {TEAM_NAME} · <button type="button" className="ec-textbtn" onClick={openPrivacy}>Privacy Notice</button> · <button type="button" className="ec-textbtn" onClick={() => setNotice('legal')}>Legal Notice</button></p>
             <p className="ec-legal-small">Services are provided by lawyers of {FIRM_NAME}</p>
           </div>
         </div>
       </footer>
+
+      <Notices open={notice} onClose={() => setNotice(null)} />
 
       <a className="ec-wa" href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">

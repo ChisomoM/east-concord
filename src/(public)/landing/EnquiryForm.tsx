@@ -5,11 +5,12 @@ import { submitEnquiry, type SubmitResult } from '@/lib/enquiry';
 interface Props {
   service: string;
   onServiceChange: (v: string) => void;
+  onOpenPrivacy: () => void;
 }
 
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'done'; via: SubmitResult } | { kind: 'error' };
 
-export default function EnquiryForm({ service, onServiceChange }: Props) {
+export default function EnquiryForm({ service, onServiceChange, onOpenPrivacy }: Props) {
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -121,6 +122,9 @@ export default function EnquiryForm({ service, onServiceChange }: Props) {
           <button className="ec-btn ec-btn-primary ec-btn-block" type="submit" disabled={sending} aria-busy={sending}>
             {sending ? 'Sending…' : 'Submit Enquiry'}
           </button>
+          <p className="ec-form-note" style={{ marginTop: 16 }}>
+            How we handle your information: <button type="button" className="ec-textbtn" onClick={onOpenPrivacy}>Privacy Notice</button>
+          </p>
         </div>
       </form>
     </div>
